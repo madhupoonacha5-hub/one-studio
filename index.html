@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio OS: running Scopely's Bangalore studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f0ff;--sf:#fff;--ink:#1d1147;--mu:#5f5685;--ln:#ddd6f6;--co:#e8385a;--go:#ffb627;--te:#0b8f7a;--vi:#6a48f2}
+@media(prefers-color-scheme:dark){:root{--bg:#160d38;--sf:#22174d;--ink:#f4f1ff;--mu:#b6addc;--ln:#3b2e70;--co:#ff6b84;--te:#2bd9b9;--vi:#9d86ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.w{max-width:1120px;margin:auto;padding:14px 18px 150px}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(22px,3vw,32px)}
+.by{color:var(--mu);margin:4px 0 10px;font-size:14px}
+nav{display:flex;margin-bottom:18px;overflow-x:auto;padding:4px 2px}
+nav button{flex:1;min-width:96px;background:none;border:0;border-top:6px solid var(--ln);color:var(--mu);padding:10px 4px;font:600 13px Figtree,sans-serif;cursor:pointer;text-align:left}
+nav button.done{border-color:var(--te)}nav button.on{border-color:var(--co);color:var(--ink)}
+#stage{background:var(--sf);border:2px solid var(--ln);border-radius:28px 28px 28px 6px;padding:clamp(16px,3vw,34px);min-height:440px}
+#stage>p{color:var(--mu);margin:6px 0 14px;max-width:68ch}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.x{transition:opacity .5s,transform .5s,box-shadow .5s,background .5s}
+.dim .x:not(.hl):not(.nd){opacity:.32}.x.hl{transform:translateY(-4px);box-shadow:0 0 0 3px var(--go),0 18px 34px -14px var(--vi)}
+svg{width:100%;height:auto;display:block;max-height:max(300px,min(470px,calc(100vh - 450px)));margin:auto}svg text{fill:var(--ink);font:700 15px Figtree,sans-serif;text-anchor:middle}
+.nd{transition:opacity .5s}.nd circle{fill:var(--sf);stroke-width:4}.dim .nd:not(.hl) circle{stroke-opacity:.3}.dim .nd:not(.hl) text{opacity:.45}.nd.hl circle{fill:var(--go)}.nd.hl text{fill:var(--ink)}.nd.hl .in{fill:#1d1147}
+.ed{stroke:var(--vi);stroke-width:2.5;fill:none;stroke-dasharray:6 9;opacity:0;transition:opacity 1s;animation:fl 1.2s linear infinite}.link .ed{opacity:.8}@keyframes fl{to{stroke-dashoffset:-30}}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.c{border:2px solid var(--ln);border-radius:18px;padding:16px;background:var(--sf)}.c b{display:block;font:800 19px/1.2 "Bricolage Grotesque",Figtree,sans-serif;margin-bottom:6px}
+.c i{display:block;height:8px;width:54px;border-radius:8px;margin-bottom:12px;background:var(--vi)}.c:nth-child(4n+2) i{background:var(--co)}.c:nth-child(4n+3) i{background:var(--te)}.c:nth-child(4n) i{background:var(--go)}
+.c small{display:block;color:var(--mu);margin-top:8px}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.col{background:var(--bg);border-radius:16px;padding:10px;min-height:250px}.col>span{font-weight:700;display:block;margin-bottom:8px}.kb .c{padding:10px;margin-bottom:8px;font-size:14px}
+.row{display:grid;grid-template-columns:2fr 2fr 1.3fr;gap:12px;border:2px solid var(--ln);border-radius:14px;padding:11px 14px;margin-bottom:8px;background:var(--sf)}
+@media(max-width:640px){.kb{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:2px}}
+#hud{position:fixed;left:0;right:0;bottom:0;background:#1d1147;color:#fff;border-top:3px solid var(--vi)}
+#tm{height:5px;background:linear-gradient(90deg,var(--co),var(--go),var(--te));width:0}
+#hud div.in{max-width:1120px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px 16px}
+#cap{flex:1 1 320px;font-size:clamp(15px,2vw,19px);font-weight:600}
+#hud button{font:700 14px Figtree,sans-serif;border:0;border-radius:30px;padding:10px 16px;background:#fff;color:#1d1147;cursor:pointer}#hud #pp{background:var(--go)}
+.note{font-size:13px;color:var(--mu);margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="w">
+<h1>One studio, running as one team</h1>
+<div class="by">A working idea for Scopely India Corporate Operations, by Madhu Poonacha. Independent proposal with illustrative data; not affiliated with Scopely.</div>
+<nav id="nav" aria-label="Chapters"></nav>
+<main id="stage"></main>
+</div>
+<div id="hud"><div id="tm"></div><div class="in"><div id="cap" aria-live="polite"></div><button id="bk">Back</button><button id="pp">Pause</button><button id="nx">Next</button></div></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const cards=a=>'<div class="g">'+a.map(([t,d,m])=>`<div class="c x"><i></i><b>${t}</b>${d}${m?`<small>${m}</small>`:''}</div>`).join('')+'</div>';
+const rows=a=>a.map(r=>'<div class="row x">'+r.map((c,i)=>i?`<span>${c}</span>`:`<strong>${c}</strong>`).join('')+'</div>').join('');
+function map(){const teams=['People','Talent','Finance','Legal','IT','Workplace','Comms'],crafts=['Product','Engineering','Design','Art'];
+let n='',e='';const all_=[...teams,...crafts];all_.forEach((t,i)=>{const a=i/all_.length*Math.PI*2-Math.PI/2,x=450+330*Math.cos(a),y=260+200*Math.sin(a),col=i<7?'var(--te)':'var(--co)';
+e+=`<path class="ed" d="M450 260Q${(x+450)/2+30} ${(y+260)/2-30} ${x} ${y}"/>`;n+=`<g class="nd x"><circle cx="${x}" cy="${y}" r="50" stroke="${col}"/><text class="in" x="${x}" y="${y+5}">${t}</text></g>`});
+return `<svg viewBox="0 0 900 520" role="img" aria-label="Seven support teams and four crafts connected through corporate operations">${e}${n}<g class="nd x"><circle cx="450" cy="260" r="78" stroke="var(--vi)"/><text class="in" x="450" y="255">Corporate</text><text class="in" x="450" y="276">Operations</text></g></svg>`}
+// chapter: [tab, heading, intro, html, beats[[indexes to spotlight, caption, action]]]
+const S=[
+['The studio','Many teams. Who connects them?','The integrator role: global support functions and local game crafts working from the same picture.',map(),
+[[[],'Seven support teams and four crafts, each with its own priorities.'],[[0,1,2,3,4,5,6],'Support functions should feel like one system to the studio.',1],[[7,8,9,10],'Product, Engineering, Design and Art need one route to raise what is stuck.',1],[[11],'Corporate Operations is the hub: it surfaces issues, assigns owners and closes them.',1]]],
+['Culture','A year with a rhythm','Culture grows from things that happen reliably, co-owned with product and functional leaders.',
+cards([['Every month','Studio all-hands with wins, context from global, and open questions.','Watch: attendance and questions asked'],['Every quarter','Knowledge-sharing day led by the crafts, plus celebration moments.','Watch: teams presenting'],['Twice a year','A hackathon where mixed-craft teams build small playable ideas.','Watch: ideas picked up'],['All year','Mentorship and a first-90-days journey for every new joiner.','Watch: early retention']]),
+[[[0],'Monthly: everyone hears the same story and can ask anything.'],[[1],'Quarterly: the crafts teach each other.'],[[2],'Hackathons turn culture into something people make.'],[[3],'Onboarding and mentoring decide whether people stay.']]],
+['Listening','From survey score to visible change','Annual engagement data matters only if people can see what changed because of it.',
+cards([['1. Listen','Annual survey, short pulses and small group sessions.'],['2. Choose','Pick two themes with leaders. Say what will wait, and why.'],['3. Act','Each theme gets an owner, a date and a measure.'],['4. Report back','Show progress at every all-hands, including misses.']]),
+[[[0],'Listen through more than one channel.'],[[1],'Two themes done well beat ten started.'],[[2],'No action without a named owner.'],[[3],'Closing the loop is what earns the next honest answer.']]],
+['Issue room','Cross-studio issues, moving','Sample issues. Each one has an owner and moves until it is closed.',
+'<div class="kb">'+['Raised','Owned','In action','Closed'].map(c=>`<div class="col"><span>${c}</span></div>`).join('')+'</div>',
+[[[0],'Return-to-office adherence is raised. Start with why, not with policing.',[0,0]],[[0],'It gets an owner: studio leads with People.',[0,1]],[[1],'Space for a growing team: Workplace and Finance plan the lease together.',[1,2]],[[2],'A payroll query is closed, and the root cause is recorded.',[2,3]]]],
+['Compliance','Obligations nobody has to remember','A shared calendar with owners. Dates and applicability to be confirmed with Legal and Finance.',
+rows([['Four Labour Codes','In force since 21 November 2025; state rules still settling','Legal and People'],['Provident fund and ESI','Monthly, by the 15th','Finance and Payroll'],['Tax deducted at source','Monthly, by the 7th (March: 30 April)','Finance'],['Karnataka professional tax','Monthly, by the 20th','Finance'],['Prevention of sexual harassment (POSH)','Committee, training and annual report','People and Legal']]),
+[[[0],'The Labour Codes changed the ground. Track Karnataka rules actively.'],[[1,2,3],'Monthly statutory dates: visible owner, evidence filed, exceptions escalated.'],[[4],'POSH is a duty and a culture signal. Both need care.']]],
+['Brand','Where game makers want to work','An employer value proposition built from real studio stories.',
+cards([['Universities','Internships and game jams with design and engineering colleges.'],['Industry','Speak and host at Indian gaming and tech forums.'],['Candidates','Fast, respectful hiring with clear feedback.'],['Our people','Makers tell their own stories; alumni stay friends.']]),
+[[[0],'Start the pipeline early, on campus.'],[[1],'Be present where the industry meets.'],[[2],'Every candidate leaves with an impression.'],[[3],'The strongest brand voice is a proud team member.']]],
+['90 days','Earn trust, then build','What I would deliver, in order.',
+cards([['Days 1 to 30: listen','Meet every team. Map owners, pain points and compliance status.','Output: honest baseline'],['Days 31 to 60: connect','Start one issue room and one shared calendar across functions.','Output: two visible fixes'],['Days 61 to 90: commit','Agree the culture plan and scorecard with GMs and global partners.','Output: 12-month roadmap']]),
+[[[0],'First, listen. No redesign in week one.'],[[1],'Then fix two things people can feel.'],[[2],'Then commit to a plan leaders have shaped.']]],
+['Why me','What I bring','Proven in global technology operations, to be applied to a game studio.',
+rows([['Scaled a customer experience team from 20 to 100+','Builds systems that hold up as a studio grows','Scale'],['Led through regional managers across India, the Americas, the UK and Australia','Speaks both local and global','Bridge'],['Aligned Finance, Legal, IT, HR and Engineering on readiness','Turns separate functions into one support system','Integrator'],['Business case approved after executive and Board review','Makes the case for space, people and programmes','Influence']]),
+[[[0],'I have built a team at pace and kept standards visible.'],[[1],'I have worked as the local voice in a global organisation.'],[[2],'Influence without direct authority is the core of this job.'],[[3],'Next: learn your games, your people and your tenets. Let’s talk.']]]];
+const flat=S.flatMap((s,c)=>s[4].map(b=>[c,...b]));
+let n=0,cur=-1,timer=null,DUR=4200;
+S.forEach((s,c)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{pause();go(flat.findIndex(f=>f[0]==c))};$('#nav').append(b)});
+function go(i){n=(i+flat.length)%flat.length;const [c,hi,text,act]=flat[n],st=$('#stage');
+if(c!=cur){cur=c;const s=S[c];st.className='';st.innerHTML=`<h2>${s[1]}</h2><p>${s[2]}</p>${s[3]}`;
+if(c==3)['Return to office','Seating and lease','Payroll query'].forEach(t=>{const d=document.createElement('div');d.className='c x';d.textContent=t;all('.col')[0].append(d)});
+all('#nav button').forEach((b,k)=>{b.className=k==c?'on':k<c?'done':'';if(k==c)b.parentNode.scrollLeft=b.offsetLeft-60})}
+if(c==3){ // rebuild positions so Back and Next both work
+const pos=[0,0,0],els=all('.kb .c').sort((a,b)=>a.dataset.k-b.dataset.k);els.forEach((e,k)=>e.dataset.k??=k);
+flat.slice(0,n+1).filter(f=>f[0]==3).forEach(f=>pos[f[3][0]]=f[3][1]);els.sort((a,b)=>a.dataset.k-b.dataset.k).forEach((e,k)=>all('.col')[pos[k]].append(e))}
+if(c==0)st.classList.toggle('link',!!act);
+let x=all('#stage .x');if(c==3)x.sort((a,b)=>a.dataset.k-b.dataset.k);
+x.forEach((e,k)=>e.classList.toggle('hl',hi.includes(k)));st.classList.toggle('dim',hi.length>0);
+$('#cap').textContent=text;bar()}
+function bar(){const t=$('#tm');t.style.transition='none';t.style.width='0';if(timer){t.offsetWidth;t.style.transition=`width ${DUR}ms linear`;t.style.width='100%'}}
+function play(){clearTimeout(timer);const tick=()=>{timer=setTimeout(()=>{go(n+1);tick()},DUR)};tick();$('#pp').textContent='Pause';bar()}
+function pause(){clearTimeout(timer);timer=null;$('#pp').textContent='Play';bar()}
+$('#pp').onclick=()=>timer?pause():play();$('#nx').onclick=()=>{pause();go(n+1)};$('#bk').onclick=()=>{pause();go(n-1)};
+$('#stage').onclick=()=>pause();
+addEventListener('keydown',e=>{if(e.target.tagName=='BUTTON')return;if(e.key==' '){e.preventDefault();$('#pp').click()}if(e.key=='ArrowRight')$('#nx').click();if(e.key=='ArrowLeft')$('#bk').click()});
+go(0);if(matchMedia('(prefers-reduced-motion:reduce)').matches)pause();else play();
+</script></body></html>
